@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Find Favourites</title>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find our Local Library Kiosk">
+    <meta name="keywords" content="Wexford, Kiosk, libraries,booktok, Ireland">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+        <div class="container nav-container">
+            <div class="headerlogo"><img src="headerlogo.jpg" alt="Logo"></div> 
+            <nav><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="favourites.html">Favourites</a></li><li><a href="trending.html">Trending</a></li><li><a href="local-library.html">Library</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+            </div> </header> <main class="container">
+        <h1>Your Local Library</h1>
+        <p>We recently have started installing kiosks in local libraries to ensure ease when deciding what book to choose.</p>
+
+        <h2>Wexford Library Kiosk</h2>
+        <p>Our newest and biggest installation can be found in Wexford library. See below to find us!</p>
+        
+        <section class="container">
+    <h2>Our Wexford Library Kiosk</h2>
+    <div id="map" style="height: 400px; width: 100%; border-radius: 15px;"></div>
+</section>
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+
+        <div class="kiosk-status-card">
+            <h3>Kiosk Status: <span id="status-text">Checking...</span></h3>
+            <div id="status-indicator" class="loading-dot"></div>
+            <p id="last-updated"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 PageFinder | Niamh Doyle </p>
+    </footer>
+
+    <script>
+        function initMap() {
+            const wexfordLibrary = { lat: 52.3364, lng: -6.4632 };
+            const map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 15,
+                center: wexfordLibrary,
+            });
+
+            const marker = new google.maps.Marker({
+                position: wexfordLibrary,
+                map: map,
+                title: "PageFinder Kiosk"
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const statusText = document.getElementById("status-text");
+            const statusIndicator = document.getElementById("status-indicator");
+            const lastUpdated = document.getElementById("last-updated");
+
+            setTimeout(() => {
+                const currentHour = new Date().getHours();
+                const isOpen = currentHour >= 9 && currentHour < 20;
+
+                if (isOpen) {
+                    statusText.textContent = "Online";
+                    statusText.style.color = "#2ecc71"; 
+                    statusIndicator.className = "online";
+                } else { 
+                    statusText.textContent = "Offline (After Hours)";
+                    statusText.style.color = "#e74c3c"; 
+                    statusIndicator.className = "offline";
+                }
+                
+                lastUpdated.textContent = "Last updated: " + new Date().toLocaleTimeString();
+            }, 1000); 
+        });
+    </script>
+</body>
+</html>
